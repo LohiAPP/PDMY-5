@@ -364,34 +364,19 @@ export default function AdminDashboard() {
         ) : null}
         <div className="panel">
           <span className="eyebrow" style={{ marginBottom: '14px' }}>
-            <i></i> PSSM Admin Panel
+            <i></i> PSSM Admin
           </span>
-          <h1 style={{ fontSize: '30px', margin: '8px 0 10px' }}>View Google Sheet Data</h1>
-          <p className="small" style={{ margin: '0 0 18px' }}>
-            Enter your Apps Script URL and Admin PIN to view, filter, update, and export all
-            submissions in Excel—no Google login required.
-          </p>
+          <h1 style={{ fontSize: '30px', margin: '8px 0 18px' }}>Admin Login</h1>
 
           <form onSubmit={handleUnlockSubmit}>
             <div className="formgrid">
               <label>
-                Apps Script Web App URL
-                <input
-                  value={sheetUrl}
-                  onChange={(e) => setSheetUrl(e.target.value)}
-                  placeholder="https://script.google.com/macros/s/…/exec"
-                  inputMode="url"
-                  required
-                />
-              </label>
-
-              <label>
-                Admin PIN
+                Password
                 <input
                   type="password"
                   value={adminPin}
                   onChange={(e) => setAdminPin(e.target.value)}
-                  placeholder="Enter Admin PIN"
+                  placeholder="Enter password"
                   required
                   autoComplete="current-password"
                 />
@@ -403,7 +388,7 @@ export default function AdminDashboard() {
                   checked={rememberPin}
                   onChange={(e) => setRememberPin(e.target.checked)}
                 />
-                <span>Remember URL &amp; PIN on this device</span>
+                <span>Remember on this device</span>
               </label>
             </div>
 
@@ -413,7 +398,7 @@ export default function AdminDashboard() {
               style={{ width: '100%', marginTop: '18px' }}
               disabled={loading}
             >
-              {loading ? 'Loading Sheet Data…' : 'Unlock & Load Data'}
+              {loading ? 'Unlocking…' : 'Unlock'}
             </button>
           </form>
         </div>
