@@ -7,6 +7,7 @@ import {
   saveSheetUrl,
 } from '../utils/sheetApi';
 import SettingsPanel from './SettingsPanel';
+import Footer from './Footer';
 
 const INITIAL_FORM = {
   name: '',
@@ -264,18 +265,10 @@ export default function RegisterSection() {
         </div>
       ) : null}
 
-      <footer className="footer">
-        <span>
-          <strong>PSSM ID Card Desk</strong>
-        </span>
-        <button
-          className="btn btn-ghost btn-sm"
-          type="button"
-          onClick={() => setShowSettings((prev) => !prev)}
-        >
-          ⚙️ Sheet Settings
-        </button>
-      </footer>
+      <Footer
+        title="PSSM ID Card Desk"
+        onToggleSettings={() => setShowSettings((prev) => !prev)}
+      />
     </>
   );
 }

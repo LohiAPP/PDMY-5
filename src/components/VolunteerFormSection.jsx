@@ -7,6 +7,7 @@ import {
   saveSheetUrl,
 } from '../utils/sheetApi';
 import SettingsPanel from './SettingsPanel';
+import Footer from './Footer';
 
 const VOLUNTEER_ROLES = [
   'Registration & Help Desk',
@@ -381,18 +382,10 @@ export default function VolunteerFormSection() {
         </div>
       ) : null}
 
-      <footer className="footer">
-        <span>
-          <strong>PSSM Volunteer Registration</strong>
-        </span>
-        <button
-          className="btn btn-ghost btn-sm"
-          type="button"
-          onClick={() => setShowSettings((prev) => !prev)}
-        >
-          ⚙️ Sheet Settings
-        </button>
-      </footer>
+      <Footer
+        title="PSSM Volunteer Registration"
+        onToggleSettings={() => setShowSettings((prev) => !prev)}
+      />
     </>
   );
 }
