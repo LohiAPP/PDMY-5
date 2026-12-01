@@ -2,13 +2,15 @@ import * as XLSX from 'xlsx';
 
 const STORAGE_KEY = 'pssm_apps_script_url';
 const ADMIN_PIN_KEY = 'pssm_admin_pin';
+const DEFAULT_SHEET_URL =
+  'https://script.google.com/macros/s/AKfycbyGv5gTnW3ZCVVxN1JFTueaHDdlK6VCtsMcIscwdeBamEw4LMXHqKlrsM_r4MRJ4KKa/exec';
 
 export function getInitialSheetUrl() {
-  const defaultEnvUrl = import.meta.env.VITE_APPS_SCRIPT_URL || '';
+  const envUrl = import.meta.env.VITE_APPS_SCRIPT_URL || '';
   try {
-    return defaultEnvUrl || localStorage.getItem(STORAGE_KEY) || '';
+    return envUrl || localStorage.getItem(STORAGE_KEY) || DEFAULT_SHEET_URL;
   } catch {
-    return defaultEnvUrl;
+    return envUrl || DEFAULT_SHEET_URL;
   }
 }
 
