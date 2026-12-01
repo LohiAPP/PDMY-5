@@ -21,7 +21,7 @@
  * 3) Select `setup` in the function dropdown and click Run once
  * 4) Deploy -> New deployment -> Web app (Execute as: Me, Who has access: Anyone)
  *************************************************/
-const ADMIN_PIN = '1234';
+const ADMIN_PIN = 'Shiv@0608';
 
 const SUMMARY_SHEET = 'Summary';
 
