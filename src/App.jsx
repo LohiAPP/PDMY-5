@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
-import AdminDashboard from './components/AdminDashboard';
-import Hero from './components/Hero';
-import RegisterSection from './components/RegisterSection';
-import VolunteerFormSection from './components/VolunteerFormSection';
-import VolunteerHero from './components/VolunteerHero';
+import { lazy, Suspense, useEffect, useState } from 'react';
+
+const AdminDashboard = lazy(() => import('./components/AdminDashboard'));
+const Hero = lazy(() => import('./components/Hero'));
+const RegisterSection = lazy(() => import('./components/RegisterSection'));
+const VolunteerFormSection = lazy(() => import('./components/VolunteerFormSection'));
+const VolunteerHero = lazy(() => import('./components/VolunteerHero'));
 
 function normalizePath(pathname, search, hash) {
   const params = new URLSearchParams(search || '');
@@ -57,19 +58,21 @@ export default function App() {
 
   return (
     <div className="wrap">
-      {currentPath === '/admin' ? (
-        <AdminDashboard />
-      ) : currentPath === '/volunteer' ? (
-        <>
-          <VolunteerHero />
-          <VolunteerFormSection />
-        </>
-      ) : (
-        <>
-          <Hero />
-          <RegisterSection />
-        </>
-      )}
+      <Suspense fallback={<div className="panel" style={{ textAlign: 'center' }}>Loading…</div>}>
+        {currentPath === '/admin' ? (
+          <AdminDashboard />
+        ) : currentPath === '/volunteer' ? (
+          <>
+            <VolunteerHero />
+            <VolunteerFormSection />
+          </>
+        ) : (
+          <>
+            <Hero />
+            <RegisterSection />
+          </>
+        )}
+      </Suspense>
     </div>
   );
 }

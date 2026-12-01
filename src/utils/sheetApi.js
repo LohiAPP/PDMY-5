@@ -1,5 +1,3 @@
-import * as XLSX from 'xlsx';
-
 const STORAGE_KEY = 'pssm_apps_script_url';
 const ADMIN_PIN_KEY = 'pssm_admin_pin';
 const DEFAULT_SHEET_URL =
@@ -74,7 +72,8 @@ export function downloadCsvFile({ filename, columns, rows }) {
   URL.revokeObjectURL(a.href);
 }
 
-export function downloadExcelWorkbook({ filename, sheets }) {
+export async function downloadExcelWorkbook({ filename, sheets }) {
+  const XLSX = await import('xlsx');
   const workbook = XLSX.utils.book_new();
   sheets.forEach(({ name, columns, rows }) => {
     const data = [columns, ...rows];

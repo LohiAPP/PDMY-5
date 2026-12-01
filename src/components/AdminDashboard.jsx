@@ -265,7 +265,7 @@ export default function AdminDashboard() {
     ]),
   });
 
-  const handleDownloadAllExcel = () => {
+  const handleDownloadAllExcel = async () => {
     const lossRows = lostIds.filter((x) => x.type === 'Loss');
     const reprintRows = lostIds.filter((x) => x.type === 'Reprint');
     const regDeskRows = volunteers.filter((x) => x.role === 'Registration & Help Desk');
@@ -287,7 +287,7 @@ export default function AdminDashboard() {
       ],
     };
 
-    downloadExcelWorkbook({
+    await downloadExcelWorkbook({
       filename: 'pssm-pdmy5-segregated-records.xlsx',
       sheets: [
         summarySheet,
@@ -302,12 +302,12 @@ export default function AdminDashboard() {
     showToast('✓ Downloaded segregated Excel workbook (7 tabs).');
   };
 
-  const handleDownloadFilteredExcel = () => {
+  const handleDownloadFilteredExcel = async () => {
     const sheet =
       activeTab === 'lost-id'
         ? toLostIdSheetData(filteredRows)
         : toVolunteerSheetData(filteredRows);
-    downloadExcelWorkbook({
+    await downloadExcelWorkbook({
       filename: `${activeTab === 'lost-id' ? 'lost-id-cards' : 'volunteers'}-filtered.xlsx`,
       sheets: [sheet],
     });
