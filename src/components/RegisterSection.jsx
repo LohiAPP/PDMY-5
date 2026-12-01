@@ -146,7 +146,7 @@ export default function RegisterSection() {
                 <input
                   value={form.name}
                   onChange={setField('name')}
-                  placeholder="Volunteer’s full name"
+                  placeholder="Full name"
                   required
                   autoComplete="name"
                 />
@@ -266,7 +266,7 @@ export default function RegisterSection() {
 
       <footer className="footer">
         <span>
-          <strong>PSSM Volunteer ID Card Desk</strong>
+          <strong>PSSM ID Card Desk</strong>
         </span>
         <button
           className="btn btn-ghost btn-sm"

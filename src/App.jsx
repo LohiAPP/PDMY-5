@@ -51,7 +51,7 @@ export default function App() {
     } else if (currentPath === '/volunteer') {
       document.title = 'PDMY5 — Volunteer Registration Form';
     } else {
-      document.title = 'PDMY5 — Volunteer Lost & Reprint ID Cards';
+      document.title = 'PDMY5 — Lost & Reprint ID Cards';
     }
   }, [currentPath]);
 
