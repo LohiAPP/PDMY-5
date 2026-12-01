@@ -1,23 +1,16 @@
-export default function Footer({ title, onToggleSettings }) {
+export default function Footer({ title }) {
   return (
     <footer className="footer">
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
-        <strong>{title}</strong>
-        <span aria-hidden="true">·</span>
-        <span>
-          ✦ <strong>Lohith Sripada</strong> &nbsp;·&nbsp; 📞{' '}
-          <a href="tel:8374446877" style={{ textDecoration: 'none', fontWeight: 700 }}>
-            8374446877
-          </a>{' '}
-          /{' '}
-          <a href="tel:6301865010" style={{ textDecoration: 'none', fontWeight: 700 }}>
-            6301865010
-          </a>
+      <strong>{title}</strong>
+      <div className="dev-badge">
+        <span className="dev-tag">Developer</span>
+        <span className="dev-name">✦ Lohith Sripada</span>
+        <span className="dev-phones">
+          <a href="tel:8374446877">📞 8374446877</a>
+          <span aria-hidden="true">/</span>
+          <a href="tel:6301865010">6301865010</a>
         </span>
       </div>
-      <button className="btn btn-ghost btn-sm" type="button" onClick={onToggleSettings}>
-        ⚙️ Sheet Settings
-      </button>
     </footer>
   );
 }

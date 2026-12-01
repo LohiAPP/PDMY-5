@@ -4,9 +4,7 @@ import { useToast } from '../hooks/useToast';
 import {
   getInitialSheetUrl,
   postSheetEntry,
-  saveSheetUrl,
 } from '../utils/sheetApi';
-import SettingsPanel from './SettingsPanel';
 import Footer from './Footer';
 
 const INITIAL_FORM = {
@@ -20,10 +18,9 @@ const INITIAL_FORM = {
 };
 
 export default function RegisterSection() {
-  const [sheetUrl, setSheetUrl] = useState(getInitialSheetUrl);
+  const sheetUrl = getInitialSheetUrl();
   const [submitting, setSubmitting] = useState(false);
   const [submittedInfo, setSubmittedInfo] = useState('');
-  const [showSettings, setShowSettings] = useState(false);
   const [form, setForm] = useState(INITIAL_FORM);
 
   const { toast, showToast } = useToast();
@@ -42,17 +39,6 @@ export default function RegisterSection() {
   const setStateField = (e) => {
     const value = e.target.value;
     setForm((prev) => ({ ...prev, state: value, district: '' }));
-  };
-
-  const handleSaveSettings = () => {
-    const u = sheetUrl.trim();
-    if (!u) {
-      showToast('Paste your Apps Script Web App URL first.');
-      return;
-    }
-    saveSheetUrl(u);
-    showToast('✓ Sheet URL saved — submissions will now send to Google Sheets.');
-    setShowSettings(false);
   };
 
   const addEntry = async (e) => {
@@ -116,8 +102,6 @@ export default function RegisterSection() {
       setSubmitting(false);
     }
   };
-
-  const isConfigured = Boolean(sheetUrl.trim());
 
   return (
     <>
@@ -253,22 +237,7 @@ export default function RegisterSection() {
         </div>
       </div>
 
-      {showSettings ? (
-        <div className="form-shell">
-          <SettingsPanel
-            sheetUrl={sheetUrl}
-            onSheetUrlChange={setSheetUrl}
-            onSave={handleSaveSettings}
-            connected={isConfigured}
-            onClose={() => setShowSettings(false)}
-          />
-        </div>
-      ) : null}
-
-      <Footer
-        title="PSSM ID Card Desk"
-        onToggleSettings={() => setShowSettings((prev) => !prev)}
-      />
+      <Footer title="PSSM ID Card Desk" />
     </>
   );
 }

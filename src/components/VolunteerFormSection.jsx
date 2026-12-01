@@ -4,9 +4,7 @@ import { useToast } from '../hooks/useToast';
 import {
   getInitialSheetUrl,
   postSheetEntry,
-  saveSheetUrl,
 } from '../utils/sheetApi';
-import SettingsPanel from './SettingsPanel';
 import Footer from './Footer';
 
 const VOLUNTEER_ROLES = [
@@ -36,10 +34,9 @@ const INITIAL_FORM = {
 };
 
 export default function VolunteerFormSection() {
-  const [sheetUrl, setSheetUrl] = useState(getInitialSheetUrl);
+  const sheetUrl = getInitialSheetUrl();
   const [submitting, setSubmitting] = useState(false);
   const [submittedInfo, setSubmittedInfo] = useState('');
-  const [showSettings, setShowSettings] = useState(false);
   const [form, setForm] = useState(INITIAL_FORM);
 
   const { toast, showToast } = useToast();
@@ -58,17 +55,6 @@ export default function VolunteerFormSection() {
   const setStateField = (e) => {
     const value = e.target.value;
     setForm((prev) => ({ ...prev, state: value, district: '' }));
-  };
-
-  const handleSaveSettings = () => {
-    const u = sheetUrl.trim();
-    if (!u) {
-      showToast('Paste your Apps Script Web App URL first.');
-      return;
-    }
-    saveSheetUrl(u);
-    showToast('✓ Sheet URL saved — submissions will now send to Google Sheets.');
-    setShowSettings(false);
   };
 
   const handleSubmit = async (e) => {
@@ -144,8 +130,6 @@ export default function VolunteerFormSection() {
       setSubmitting(false);
     }
   };
-
-  const isConfigured = Boolean(sheetUrl.trim());
 
   return (
     <>
@@ -370,22 +354,7 @@ export default function VolunteerFormSection() {
         </div>
       </div>
 
-      {showSettings ? (
-        <div className="form-shell">
-          <SettingsPanel
-            sheetUrl={sheetUrl}
-            onSheetUrlChange={setSheetUrl}
-            onSave={handleSaveSettings}
-            connected={isConfigured}
-            onClose={() => setShowSettings(false)}
-          />
-        </div>
-      ) : null}
-
-      <Footer
-        title="PSSM Volunteer Registration"
-        onToggleSettings={() => setShowSettings((prev) => !prev)}
-      />
+      <Footer title="PSSM Volunteer Registration" />
     </>
   );
 }
