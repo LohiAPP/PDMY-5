@@ -16,8 +16,8 @@ export default function HeroTrio({
       <figure className="hero-photo-card left" style={{ margin: 0 }}>
         <div className="hero-photo-frame">
           <img
-            src="/images/pdmy5-pyramid.jpg"
-            alt="Maheswara Maha Pyramid at Kailasapuri, Kadthal for PDMY5"
+            src="/images/pdmy5-pyramid.png"
+            alt="Maheswara Maha Pyramid at Kailasapuri, Kadthal with Brahmarshi Patriji for PDMY5"
             loading="eager"
           />
         </div>
@@ -59,8 +59,8 @@ export default function HeroTrio({
       <figure className="hero-photo-card right" style={{ margin: 0 }}>
         <div className="hero-photo-frame">
           <img
-            src="/images/pdmy5-kailasapuri.jpg"
-            alt="Maheswara Maha Pyramid and Brahmarshi Patriji at Kailasapuri, Kadthal"
+            src="/images/volunteer-desk.jpg"
+            alt="Volunteer coordinator working on a laptop at the PDMY5 help desk"
             loading="eager"
           />
         </div>
