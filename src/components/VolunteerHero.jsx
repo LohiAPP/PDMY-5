@@ -12,8 +12,8 @@ export default function VolunteerHero() {
       pills={['Registration & Help Desk', 'ID Card Desk', 'Full Event or Custom Dates']}
       leftTitle="PDMY5"
       leftSubtitle="Patriji Dhyana Maha Yagam V"
-      rightTitle="Volunteer Desk"
-      rightSubtitle="Registration & Help Desk"
+      rightTitle="Kailasapuri"
+      rightSubtitle="Maheswara Maha Pyramid"
     />
   );
 }

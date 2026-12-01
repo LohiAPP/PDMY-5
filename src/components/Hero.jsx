@@ -11,9 +11,9 @@ export default function Hero() {
       ctaLabel="+ Submit ID Card Request"
       pills={['Loss & Reprint', 'State → District Synced', 'ID Card Support']}
       leftTitle="PDMY5"
-      leftSubtitle="Maheswara Maha Pyramid"
-      rightTitle="ID Card Desk"
-      rightSubtitle="Loss & Reprint Support"
+      leftSubtitle="Patriji Dhyana Maha Yagam V"
+      rightTitle="Kailasapuri"
+      rightSubtitle="Maheswara Maha Pyramid"
     />
   );
 }

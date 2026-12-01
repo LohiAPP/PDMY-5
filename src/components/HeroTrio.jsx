@@ -59,8 +59,8 @@ export default function HeroTrio({
       <figure className="hero-photo-card right" style={{ margin: 0 }}>
         <div className="hero-photo-frame">
           <img
-            src="/images/volunteer-desk.jpg"
-            alt="Volunteer coordinator working on a laptop at the PDMY5 help desk"
+            src="/images/pdmy5-kailasapuri.jpg"
+            alt="Maheswara Maha Pyramid and Brahmarshi Patriji at Kailasapuri, Kadthal"
             loading="eager"
           />
         </div>
