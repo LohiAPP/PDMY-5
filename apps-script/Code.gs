@@ -236,7 +236,7 @@ function doGet(e) {
     const csvLines = values.map(function (row) {
       return row.map(function (cell) {
         const s = cell instanceof Date
-          ? Utilities.formatDate(cell, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss')
+          ? Utilities.formatDate(cell, 'Asia/Kolkata', 'dd MMM yyyy, hh:mm a')
           : String(cell == null ? '' : cell);
         return '"' + s.replace(/"/g, '""') + '"';
       }).join(',');
